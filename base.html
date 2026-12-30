@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf" content="{{ session.csrf }}">
+<title>GlowUp – Beauty &amp; Skincare</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+  <a class="logo" href="{{ url_for('home') }}">GlowUp</a>
+  <button id="menu" aria-expanded="false">Menu</button>
+  <nav id="nav">
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('products') }}">Products</a>
+    <a href="{{ url_for('about') }}">About</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+    <a href="{{ url_for('cart') }}">Cart (<span id="count">{{ cart_count }}</span>)</a>
+    {% if session.user %}
+    <form method="post" action="{{ url_for('logout') }}">
+      <input type="hidden" name="csrf" value="{{ session.csrf }}">
+      <button>Logout</button>
+    </form>
+    {% else %}<a href="{{ url_for('login') }}">Login</a>{% endif %}
+  </nav>
+</header>
+<main>
+  {% for m in get_flashed_messages() %}<p class="flash" role="status">{{ m }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer>GlowUp – Beauty &amp; Skincare. A college project.</footer>
+<div id="toast" role="status"></div>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<h1>Your cart</h1>
+{% for i in items %}
+<div class="line">
+  <img src="{{ url_for('image', pid=i.id) }}" alt="">
+  <span><b>{{ i.name }}</b><br>₹{{ i.price }} × {{ i.qty }} = ₹{{ i.subtotal }}</span>
+  <form method="post" action="{{ url_for('remove_from_cart', pid=i.id) }}">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <button class="btn">Remove</button>
+  </form>
+</div>
+{% else %}<p>Your cart is empty. <a href="{{ url_for('products') }}">Browse products</a></p>
+{% endfor %}
+{% if items %}<h2>Total: ₹{{ total }}</h2>{% endif %}
+{% endblock %}

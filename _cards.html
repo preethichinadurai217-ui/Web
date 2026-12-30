@@ -1,0 +1,15 @@
+<div class="grid">
+{% for p in products %}
+  <article class="card">
+    <img src="{{ url_for('image', pid=p.id) }}" alt="{{ p.name }}">
+    <div>
+      <small>{{ p.category }}</small>
+      <h3>{{ p.name }}</h3>
+      <p>{{ p.description }}</p>
+      <div class="row"><strong>₹{{ p.price }}</strong>
+        <button class="btn add" data-id="{{ p.id }}">Add to cart</button></div>
+    </div>
+  </article>
+{% else %}<p>No products match. Try another search or category.</p>
+{% endfor %}
+</div>

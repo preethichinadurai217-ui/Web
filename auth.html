@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<form class="panel" method="post">
+  <h1>{{ 'Create account' if mode == 'register' else 'Login' }}</h1>
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  {% if mode == 'register' %}<label>Name<input name="name" required></label>{% endif %}
+  <label>Email<input type="email" name="email" required></label>
+  <label>Password<input type="password" name="password" required {{ 'minlength=8' if mode == 'register' }}></label>
+  <button class="btn">{{ 'Create account' if mode == 'register' else 'Login' }}</button>
+  {% if mode == 'register' %}<a href="{{ url_for('login') }}">I already have an account</a>
+  {% else %}<a href="{{ url_for('register') }}">Create a new account</a>{% endif %}
+</form>
+{% endblock %}
