@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero">
+  <div>
+    <h1>Skincare that lets your skin glow</h1>
+    <p>Cleanse, hydrate, protect. A simple routine for every day.</p>
+    <a class="btn" href="{{ url_for('products') }}">Shop products</a>
+  </div>
+  <div class="shelf">
+    {% for i in [7, 3, 5] %}<img src="{{ url_for('image', pid=i) }}" alt="GlowUp product">{% endfor %}
+  </div>
+</section>
+<h2>Featured skincare</h2>
+{% include "_cards.html" %}
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<h1>Products</h1>
+<form class="filters" method="get">
+  <input name="q" value="{{ q }}" placeholder="Search products" aria-label="Search">
+  <select name="category" aria-label="Category"><option value="">All categories</option>
+    {% for c in categories %}<option {{ 'selected' if c == cat }}>{{ c }}</option>{% endfor %}</select>
+  <select name="sort" aria-label="Sort"><option value="">Featured order</option>
+    <option value="low" {{ 'selected' if sort == 'low' }}>Price: low to high</option>
+    <option value="high" {{ 'selected' if sort == 'high' }}>Price: high to low</option></select>
+  <button class="btn">Search</button>
+</form>
+{% include "_cards.html" %}
+{% endblock %}
